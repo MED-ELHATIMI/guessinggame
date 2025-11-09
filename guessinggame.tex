@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+
+count_files() {
+  echo $(ls -1 | wc -l)
+}
+
+
+guess_game() {
+  local total_files=$(count_files)
+  local guess=-1
+
+  echo "Welcome to the Guessing Game!"
+  echo "Try to guess how many files are in the current directory."
+
+  while [ "$guess" -ne "$total_files" ]; do
+    read -p "Enter your guess: " guess
+
+    # Check if input is a valid number
+    if ! [[ "$guess" =~ ^[0-9]+$ ]]; then
+      echo "Please enter a valid number."
+    elif [ "$guess" -lt "$total_files" ]; then
+      echo "Too low! Try again."
+    elif [ "$guess" -gt "$total_files" ]; then
+      echo "Too high! Try again."
+    else
+      echo "Congratulations! You guessed correctly."
+    fi
+  done
+}
+
+
+guess_game
